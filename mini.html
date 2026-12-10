@@ -1,0 +1,1019 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore beautiful destinations and plan your next journey.">
+
+    <title>WanderWay | Travel & Tourism</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+    
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --ink: #1d302c;
+    --muted: #66736d;
+    --cream: #f6f5ef;
+    --green: #244b40;
+    --lime: #d4e5a6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* NAVIGATION */
+
+.site-header {
+    height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: white;
+    border-radius: 50% 50% 50% 8px;
+    font-family: Georgia, serif;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.nav-links a:not(.nav-cta):hover {
+    color: #64816f;
+}
+
+.nav-cta {
+    background: var(--green);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 30px;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 1.6rem;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+
+/* HOME SECTION */
+
+.hero {
+    min-height: 650px;
+    height: min(78vh, 760px);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(13,35,31,.78),
+            rgba(13,35,31,.15)
+        ),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=90")
+        center 52% / cover;
+
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 6% 10%;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 660px;
+}
+
+.eyebrow {
+    color: #6b8877;
+    letter-spacing: 2.5px;
+    font-size: .7rem;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.eyebrow.light {
+    color: var(--lime);
+}
+
+h1, h2, blockquote {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -.8px;
+}
+
+h1 {
+    font-size: clamp(3.4rem, 7vw, 6.2rem);
+}
+
+h1 em, h2 em {
+    color: var(--lime);
+    font-weight: 600;
+}
+
+.hero-copy {
+    max-width: 440px;
+    margin: 24px 0 32px;
+    color: rgba(255,255,255,.86);
+    font-size: 1.05rem;
+}
+
+
+/* BUTTONS */
+
+.button {
+    border: 0;
+    border-radius: 30px;
+    padding: 14px 22px;
+    display: inline-flex;
+    gap: 25px;
+    align-items: center;
+    font: 700 .9rem "DM Sans", sans-serif;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button-primary {
+    background: var(--lime);
+    color: var(--ink);
+}
+
+.button span {
+    font-size: 1.15rem;
+}
+
+.hero-note {
+    position: absolute;
+    bottom: 32px;
+    right: 8%;
+    font-size: .78rem;
+    color: white;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.note-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+}
+
+
+/* COMMON SECTION */
+
+.section-wrap {
+    width: min(1120px, 86%);
+    margin: auto;
+}
+
+
+/* ABOUT SECTION */
+
+.intro {
+    padding: 112px 0 85px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 70px;
+    align-items: end;
+}
+
+h2 {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+}
+
+.intro h2 em {
+    color: #78917e;
+}
+
+.intro-text {
+    color: var(--muted);
+    max-width: 420px;
+    font-size: 1.02rem;
+    padding-bottom: 6px;
+}
+
+
+/* DESTINATIONS */
+
+.destinations {
+    padding: 30px 0 115px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 34px;
+}
+
+.section-heading h2 {
+    font-size: 2.7rem;
+}
+
+.text-link {
+    font-size: .88rem;
+    font-weight: 700;
+    padding-bottom: 8px;
+}
+
+.text-link:hover {
+    color: #64816f;
+}
+
+.text-link span {
+    margin-left: 12px;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 18px;
+}
+
+.destination-card {
+    height: 410px;
+    border-radius: 7px;
+    overflow: hidden;
+    position: relative;
+    color: white;
+    background: #d6ddd5;
+}
+
+.destination-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s;
+}
+
+.destination-card:hover img {
+    transform: scale(1.05);
+}
+
+.destination-card::after {
+    content: "";
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(
+        transparent,
+        rgba(0,0,0,.72)
+    );
+}
+
+.card-overlay {
+    position: absolute;
+    z-index: 1;
+    bottom: 25px;
+    left: 25px;
+    right: 18px;
+}
+
+.card-tag {
+    font-size: .62rem;
+    letter-spacing: 1.7px;
+    font-weight: 700;
+    color: var(--lime);
+}
+
+.card-overlay h3 {
+    font: 600 1.75rem "Playfair Display", Georgia, serif;
+    margin: 6px 0 2px;
+}
+
+.card-overlay p {
+    font-size: .8rem;
+    color: rgba(255,255,255,.85);
+}
+
+
+/* EXPERIENCES SECTION */
+
+.experiences {
+    background: var(--green);
+    color: white;
+    padding: 100px 0;
+}
+
+.experience-inner {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 100px;
+    align-items: center;
+}
+
+.experience-inner h2 {
+    font-size: 3.6rem;
+}
+
+.experience-copy {
+    color: rgba(255,255,255,.7);
+    max-width: 340px;
+    margin-top: 20px;
+}
+
+.experience-list > div {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+    padding: 20px 0;
+}
+
+.experience-list > div:first-child {
+    border-top: 1px solid rgba(255,255,255,.2);
+}
+
+.experience-list span {
+    color: var(--lime);
+    font-size: .75rem;
+}
+
+.experience-list p {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.experience-list strong {
+    font-size: 1.08rem;
+}
+
+.experience-list small {
+    color: rgba(255,255,255,.62);
+    font-size: .8rem;
+}
+
+.experience-list b {
+    color: var(--lime);
+    font-size: 1.2rem;
+}
+
+
+/* QUOTE SECTION */
+
+.quote-section {
+    text-align: center;
+    padding: 110px 0;
+}
+
+.quote-section blockquote {
+    font-size: clamp(2.2rem, 5vw, 4.3rem);
+    margin: 20px 0 12px;
+}
+
+.quote-caption {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+
+/* CONTACT SECTION */
+
+.contact-section {
+    background: #263c36;
+    color: white;
+    padding: 90px 0;
+}
+
+.contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+}
+
+.contact-inner h2 {
+    font-size: 3.6rem;
+}
+
+.contact-inner > div > p:last-child {
+    color: rgba(255,255,255,.7);
+    margin-top: 22px;
+}
+
+
+/* CONTACT FORM */
+
+.trip-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.trip-form label {
+    font-size: .78rem;
+    color: rgba(255,255,255,.8);
+    margin-top: 8px;
+}
+
+.trip-form input,
+.trip-form select {
+    width: 100%;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.08);
+    color: white;
+    border-radius: 4px;
+    padding: 13px 14px;
+    font: inherit;
+    outline: none;
+}
+
+.trip-form input::placeholder {
+    color: rgba(255,255,255,.48);
+}
+
+.trip-form select option {
+    color: var(--ink);
+}
+
+.trip-form input:focus,
+.trip-form select:focus {
+    border-color: var(--lime);
+}
+
+.button-light {
+    background: var(--lime);
+    color: var(--ink);
+    margin-top: 15px;
+    justify-content: center;
+}
+
+.form-message {
+    color: var(--lime);
+    font-size: .85rem;
+    min-height: 22px;
+}
+
+
+/* FOOTER */
+
+.footer {
+    padding: 30px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: .78rem;
+    color: var(--muted);
+}
+
+.footer-logo {
+    color: var(--ink);
+}
+
+.copyright {
+    font-size: .72rem;
+}
+
+
+/* TABLET RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+
+    .site-header {
+        height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 22px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        box-shadow: 0 12px 20px #00000010;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 590px;
+        padding: 12% 7%;
+        background-position: 58% center;
+    }
+
+    .intro,
+    .experience-inner,
+    .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .intro {
+        padding: 75px 0 55px;
+    }
+
+    .destinations {
+        padding-bottom: 75px;
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .large-card {
+        grid-column: span 2;
+    }
+
+    .destination-card {
+        height: 340px;
+    }
+
+    .experiences,
+    .contact-section {
+        padding: 75px 0;
+    }
+
+    .experience-inner,
+    .contact-inner {
+        gap: 35px;
+    }
+
+    .footer {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 520px) {
+
+    .hero {
+        min-height: 560px;
+    }
+
+    h1 {
+        font-size: 3.35rem;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 2.3rem;
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .large-card {
+        grid-column: auto;
+    }
+
+    .destination-card {
+        height: 360px;
+    }
+
+    .experience-inner h2,
+    .contact-inner h2 {
+        font-size: 2.8rem;
+    }
+
+    .quote-section {
+        padding: 80px 0;
+    }
+
+    .footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+    
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<header class="site-header">
+
+    <a class="logo" href="#home">
+        <span class="logo-mark">W</span>
+        WanderWay
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation">
+        ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#contact">Plan a Trip</a>
+    </nav>
+
+</header>
+
+<main>
+
+<!-- HOME SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="eyebrow light">
+            YOUR JOURNEY STARTS HERE
+        </p>
+
+        <h1>
+            Discover places<br>
+            that <em>stay with you.</em>
+        </h1>
+
+        <p class="hero-copy">
+            Find new views, unforgettable experiences,
+            and little moments worth travelling for.
+        </p>
+
+        <a class="button button-primary"
+           href="#destinations">
+            Explore Destinations <span>↗</span>
+        </a>
+
+    </div>
+
+    <div class="hero-note">
+        <span class="note-dot"></span>
+        Find your next favourite place
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="intro section-wrap" id="about">
+
+    <div>
+
+        <p class="eyebrow">TRAVEL WITH WONDER</p>
+
+        <h2>
+            More than a trip.<br>
+            <em>A collection of stories.</em>
+        </h2>
+
+    </div>
+
+    <p class="intro-text">
+        From peaceful beaches to lively city streets,
+        WanderWay helps you discover destinations
+        that match your kind of adventure.
+    </p>
+
+</section>
+
+
+<!-- DESTINATIONS SECTION -->
+<section class="destinations section-wrap"
+         id="destinations">
+
+    <div class="section-heading">
+
+        <div>
+            <p class="eyebrow">THE WORLD IS WAITING</p>
+            <h2>Popular Destinations</h2>
+        </div>
+
+        <a class="text-link" href="#contact">
+            Plan Your Escape <span>↗</span>
+        </a>
+
+    </div>
+
+
+    <div class="destination-grid">
+
+        <!-- BALI -->
+        <article class="destination-card large-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=85"
+                alt="Tropical island in Bali">
+
+            <div class="card-overlay">
+
+                <span class="card-tag">ISLAND LIFE</span>
+
+                <h3>Bali, Indonesia</h3>
+
+                <p>Temples, beaches & slow mornings</p>
+
+            </div>
+
+        </article>
+
+
+        <!-- PARIS -->
+        <article class="destination-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85"
+                alt="Eiffel Tower in Paris">
+
+            <div class="card-overlay">
+
+                <span class="card-tag">CITY BREAK</span>
+
+                <h3>Paris, France</h3>
+
+                <p>Art, cafés & romantic streets</p>
+
+            </div>
+
+        </article>
+
+
+        <!-- SWISS ALPS -->
+        <article class="destination-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85"
+                alt="Snow covered mountains">
+
+            <div class="card-overlay">
+
+                <span class="card-tag">MOUNTAIN ESCAPE</span>
+
+                <h3>Swiss Alps</h3>
+
+                <p>Fresh air & scenic trails</p>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- EXPERIENCES SECTION -->
+<section class="experiences" id="experiences">
+
+    <div class="section-wrap experience-inner">
+
+        <div>
+
+            <p class="eyebrow light">MAKE IT YOURS</p>
+
+            <h2>Travel Your Way.</h2>
+
+            <p class="experience-copy">
+                Whether you want to relax, explore,
+                or try something new, make every
+                journey your own.
+            </p>
+
+        </div>
+
+
+        <div class="experience-list">
+
+            <div>
+                <span>01</span>
+
+                <p>
+                    <strong>Nature Escapes</strong>
+                    <small>
+                        Find calm in the great outdoors.
+                    </small>
+                </p>
+
+                <b>↗</b>
+            </div>
+
+
+            <div>
+                <span>02</span>
+
+                <p>
+                    <strong>Culture & Heritage</strong>
+                    <small>
+                        Discover stories behind every place.
+                    </small>
+                </p>
+
+                <b>↗</b>
+            </div>
+
+
+            <div>
+                <span>03</span>
+
+                <p>
+                    <strong>Food Journeys</strong>
+                    <small>
+                        Taste the flavours of somewhere new.
+                    </small>
+                </p>
+
+                <b>↗</b>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- QUOTE SECTION -->
+<section class="quote-section section-wrap">
+
+    <p class="eyebrow">A LITTLE TRAVEL REMINDER</p>
+
+    <blockquote>
+        "Collect moments, not things."
+    </blockquote>
+
+    <p class="quote-caption">
+        The best journeys become the stories we tell.
+    </p>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+
+    <div class="section-wrap contact-inner">
+
+        <div>
+
+            <p class="eyebrow light">LET'S MAKE A PLAN</p>
+
+            <h2>
+                Your next chapter<br>
+                is out there.
+            </h2>
+
+            <p>
+                Tell us what kind of trip you dream about.
+            </p>
+
+        </div>
+
+
+        <!-- TRIP ENQUIRY FORM -->
+        <form id="tripForm" class="trip-form">
+
+            <label for="travellerName">Your Name</label>
+
+            <input
+                id="travellerName"
+                name="name"
+                type="text"
+                placeholder="Enter your name"
+                required
+            >
+
+
+            <label for="destination">
+                Where would you like to go?
+            </label>
+
+            <input
+                id="destination"
+                name="destination"
+                type="text"
+                placeholder="e.g. Kerala, Japan, Paris"
+                required
+            >
+
+
+            <label for="travelStyle">Travel Style</label>
+
+            <select id="travelStyle" name="style">
+
+                <option>Relaxing getaway</option>
+
+                <option>Adventure</option>
+
+                <option>Culture & sightseeing</option>
+
+                <option>Food & local experiences</option>
+
+            </select>
+
+
+            <button class="button button-light"
+                    type="submit">
+                Send Trip Idea <span>↗</span>
+            </button>
+
+            <p class="form-message"
+               id="formMessage"
+               role="status">
+            </p>
+
+        </form>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <a class="logo footer-logo" href="#home">
+        <span class="logo-mark">W</span>
+        WanderWay
+    </a>
+
+    <p>
+        Made for curious minds and open roads.
+    </p>
+
+    <p class="copyright">
+        © <span id="year"></span>
+        WanderWay Travel. Student Mini Project.
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
